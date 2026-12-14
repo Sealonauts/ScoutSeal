@@ -1,0 +1,102 @@
+name: Bug report
+description: Something is broken or behaves unexpectedly
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing ScoutSeal! **Issues are public**: remove passwords, tokens, cookies, internal URLs and customer data from everything you post, screenshots and collections included.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options:
+        - Desktop app
+        - Command line
+        - Both
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: What were you working with?
+      multiple: true
+      options:
+        - HTTP / REST requests
+        - GraphQL
+        - gRPC
+        - WebSocket
+        - Socket.IO
+        - MQTT
+        - Authentication
+        - Variables, environments or secrets
+        - Scripts and tests
+        - Collection runs or reports
+        - Load tests
+        - Import, export or code generation
+        - Mock server
+        - API specifications (OpenAPI)
+        - Git
+        - Network (proxy, certificates, cookies)
+        - Appearance, shortcuts or preferences
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: For the command line, include the full command.
+      placeholder: |
+        1. Open a collection
+        2. Send a request with …
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Include the exact error message, if there was one.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ScoutSeal version
+      description: On the command line, run `scoutseal --version`. For the desktop app, give the name of the file you installed or the date you got it.
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: e.g. macOS 27 (Apple silicon), Windows 11, Ubuntu 26.04
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Console or terminal output
+      description: Copy it from the app's Console or your terminal. No need for code formatting.
+      render: text
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Drag in screenshots or a small example collection (as a .zip) that shows the problem.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send it
+      options:
+        - label: I removed passwords, tokens and other private data.
+          required: true
+        - label: I looked for an existing issue about this.
+          required: true

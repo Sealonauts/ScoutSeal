@@ -1,0 +1,30 @@
+name: Idea or feedback
+description: Something is missing, confusing or could work better
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Issues are public**: leave out passwords, tokens, internal URLs and customer data.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: What is missing, confusing or harder than it should be?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: Your idea, if you have one. Screenshots and examples from other tools are welcome.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - Desktop app
+        - Command line
+        - Both
+    validations:
+      required: true
